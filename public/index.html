@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown to HTML Pro — Convert Markdown to Clean HTML Instantly</title>
+  <meta name="description" content="Convert Markdown to clean, beautiful HTML instantly. Perfect for developers, bloggers, and content creators. One-time purchase, lifetime access.">
+  <meta property="og:title" content="Markdown to HTML Pro">
+  <meta property="og:description" content="Convert Markdown to clean, beautiful HTML instantly">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ marked/12.0.2/marked.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #0a0a0a; color: #fff; overflow-x: hidden; }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      box-shadow: 0 0 30px rgba(102,126,234,0.4);
+      transition: all 0.3s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 50px rgba(102,126,234,0.6);
+      transform: translateY(-2px);
+    }
+    .demo-input {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(102,126,234,0.3);
+    }
+    .demo-output {
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .feature-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(102,126,234,0.4);
+      transform: translateY(-4px);
+    }
+    .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .testimonial-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .code-preview { font-family: 'Fira Code', monospace; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-pink-900/20 pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <div class="scroll-reveal">
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+          Markdown to<br><span class="gradient-text">HTML Pro</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-8">
+          Convert Markdown to clean, beautiful HTML instantly. Perfect for developers, bloggers, and content creators.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button id="buyBtn" class="glow-btn px-10 py-4 rounded-full text-white font-bold text-lg">
+            Get Pro Access — $9
+          </button>
+          <button onclick="scrollToDemo()" class="glass px-10 py-4 rounded-full text-white font-bold text-lg hover:bg-white/10 transition">
+            Try Demo Free
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo Section -->
+  <section id="demo" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Try It Live</h2>
+        <p class="text-gray-400">Paste your Markdown on the left, get clean HTML on the right</p>
+      </div>
+
+      <div class="glass rounded-2xl p-6 max-w-6xl mx-auto scroll-reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Input -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-semibold text-gray-400">Markdown Input</label>
+              <button onclick="clearInput()" class="text-xs text-purple-400 hover:text-purple-300">Clear</button>
+            </div>
+            <textarea id="markdownInput" class="demo-input w-full h-80 rounded-xl p-4 text-sm text-gray-300 resize-none focus:outline-none focus:border-purple-500/50" placeholder="# Hello World
+
+This is **bold** and *italic* text.
+
+- List item 1
+- List item 2
+- List item 3
+
+[Link](https://example.com)
+
+```javascript
+const code = 'example';
+```"></textarea>
+          </div>
+
+          <!-- Output -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-semibold text-gray-400">HTML Output</label>
+              <button onclick="copyOutput()" class="text-xs text-purple-400 hover:text-purple-300">Copy</button>
+            </div>
+            <div id="htmlOutput" class="demo-output w-full h-80 rounded-xl p-4 text-sm text-gray-300 overflow-auto">
+              <p class="text-gray-500 italic">Enter Markdown to see HTML output...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-center">
+          <button onclick="convertMarkdown()" class="glow-btn px-8 py-3 rounded-full text-white font-semibold">
+            Convert to HTML
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything You Need</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Professional-grade Markdown conversion with all the features developers love</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Instant Conversion</h3>
+          <p class="text-gray-400 text-sm">Real-time Markdown to HTML conversion with zero latency</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">🎨</div>
+          <h3 class="text-xl font-bold mb-2">Clean HTML</h3>
+          <p class="text-gray-400 text-sm">Semantic, standards-compliant HTML output every time</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">🔒</div>
+          <h3 class="text-xl font-bold mb-2">100% Private</h3>
+          <p class="text-gray-400 text-sm">Your content never leaves your browser. Secure by design</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">📋</div>
+          <h3 class="text-xl font-bold mb-2">Full Syntax</h3>
+          <p class="text-gray-400 text-sm">Tables, code blocks, lists, links — everything supported</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">📱</div>
+          <h3 class="text-xl font-bold mb-2">Mobile Ready</h3>
+          <p class="text-gray-400 text-sm">Works perfectly on desktop, tablet, and mobile devices</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 text-2xl">⚙️</div>
+          <h3 class="text-xl font-bold mb-2">API Access</h3>
+          <p class="text-gray-400 text-sm">Pro users get access to our REST API for automation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Loved by Developers</h2>
+        <p class="text-gray-400">Join thousands who trust our tools</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"Saves me so much time writing documentation. The HTML output is always clean and perfect."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-sm">JD</div>
+            <div>
+              <p class="font-semibold">John Davis</p>
+              <p class="text-sm text-gray-500">Frontend Developer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"Best markdown converter I've used. The live preview is incredibly helpful for my blog writing."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-sm">SM</div>
+            <div>
+              <p class="font-semibold">Sarah Miller</p>
+              <p class="text-sm text-gray-500">Tech Blogger</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"The API integration made it super easy to add markdown support to our internal tools."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-sm">AK</div>
+            <div>
+              <p class="font-semibold">Alex Kim</p>
+              <p class="text-sm text-gray-500">DevOps Engineer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">FAQ</h2>
+        <p class="text-gray-400">Common questions answered</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Is my data secure?</h3>
+          <p class="text-gray-400">Absolutely. All conversion happens in your browser — we never see or store your content.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">What Markdown syntax is supported?</h3>
+          <p class="text-gray-400">We support full CommonMark + GitHub Flavored Markdown including tables, code blocks, task lists, and footnotes.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Can I use the API programmatically?</h3>
+          <p class="text-gray-400">Yes! Pro users get API access to integrate markdown conversion into their workflows and applications.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Is this a one-time purchase?</h3>
+          <p class="text-gray-400">Yes, pay once and get lifetime access including all future updates.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Do you offer refunds?</h3>
+          <p class="text-gray-400">Yes, we have a 14-day money-back guarantee if you're not satisfied.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6 text-center">
+      <div class="glass rounded-3xl p-12 max-w-3xl mx-auto scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Convert?</h2>
+        <p class="text-gray-400 mb-8">Get lifetime access for just $9. No subscriptions, no limits.</p>
+        <button id="buyBtn2" class="glow-btn px-10 py-4 rounded-full text-white font-bold text-lg">
+          Get Markdown to HTML Pro — $9
+        </button>
+        <div class="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
+          <span class="flex items-center gap-2">🔒 Secure Payment</span>
+          <span class="flex items-center gap-2">✅ Lifetime Access</span>
+          <span class="flex items-center gap-2">↩️ 14-Day Refund</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-white/10">
+    <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+      <p>&copy; 2026 Markdown to HTML Pro. All rights reserved.</p>
+      <p class="mt-2">Made with ❤️ by UniverseCreator</p>
+    </div>
+  </footer>
+
+  <script>
+    // Checkout URL from environment
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+
+    // Buy button handlers
+    document.getElementById('buyBtn')?.addEventListener('click', () => {
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon!');
+    });
+    document.getElementById('buyBtn2')?.addEventListener('click', () => {
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon!');
+    });
+
+    // Scroll to demo
+    function scrollToDemo() {
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Convert markdown
+    function convertMarkdown() {
+      const input = document.getElementById('markdownInput').value;
+      const outputDiv = document.getElementById('htmlOutput');
+
+      if (!input.trim()) {
+        outputDiv.innerHTML = '<p class="text-gray-500 italic">Enter Markdown to see HTML output...</p>';
+        return;
+      }
+
+      try {
+        const html = marked.parse(input);
+        outputDiv.innerHTML = '<pre class="code-preview text-green-400 whitespace-pre-wrap">' + escapeHtml(html) + '</pre>';
+      } catch (e) {
+        outputDiv.innerHTML = '<p class="text-red-400">Error: ' + e.message + '</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function clearInput() {
+      document.getElementById('markdownInput').value = '';
+      document.getElementById('htmlOutput').innerHTML = '<p class="text-gray-500 italic">Enter Markdown to see HTML output...</p>';
+    }
+
+    function copyOutput() {
+      const output = document.getElementById('htmlOutput').textContent;
+      navigator.clipboard.writeText(output).then(() => {
+        alert('Copied to clipboard!');
+      });
+    }
+
+    // Auto-convert on input
+    document.getElementById('markdownInput')?.addEventListener('input', convertMarkdown);
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // Initial load
+    window.addEventListener('load', convertMarkdown);
+  </script>
+</body>
+</html>

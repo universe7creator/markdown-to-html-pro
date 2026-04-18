@@ -1,0 +1,16 @@
+{
+  "name": "markdown-to-html-pro",
+  "version": "1.0.0",
+  "description": "Convert Markdown to clean, beautiful HTML instantly. Perfect for developers, bloggers, and content creators.",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "marked": "^18.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
